@@ -13,10 +13,12 @@ FTCS and BTCS only has first-order accurate for time (i.e. has a truncation erro
 
 == Formula for the Heat Equation
 Recall the FTCS and BTCS formulas for the heat equation @ruayavillar2026fda
+#block(fill: rgb("f9f9f9"), inset: 12pt, radius: 4pt, width: 100%, stroke: 0.5pt + luma(150))[
 $
   "FTCS:" u_i^(k+1) &= u_i^k + c frac(Delta t, (Delta x)^2) (u_(i+1)^k - 2u_i^k + u_(i-1)^k) \
   "BTCS:" u_i^(k+1) &= u_i^k + c frac(Delta t, (Delta x)^2) (u_(i+1)^(k+1) - 2u_i^(k+1) + u_(i-1)^(k+1)) \
 $
+]
 Getting their average, we get the Crank-Nicolson scheme for the heat equation:
 $
   1/2 (2 u_i^(k+1)) = 1/2 (2 u_i^k) + (Delta t)/2
@@ -38,10 +40,12 @@ which has a truncation error of order $O(Delta t^3)$ @libretexts_numerical_integ
 
 == Application Example (Heat Equation)
 Consider the heat equation with the following initial and boundary conditions:
+#block(fill: rgb("f9f9f9"), inset: 12pt, radius: 4pt, width: 100%, stroke: 0.5pt + luma(150))[
 $
   (partial u)/(partial t) = c (partial^2 u)/(partial x^2), quad 0 <= x <= 1, quad t >= 0 \
   u(0,x)=f(x), quad u(t,0) = alpha, quad u(t,1) = beta.
 $
+]
 We aim to approximate $u_i^(k) approx u(t_k, x_i)$ where $x_i = i Delta x$ and $t_k = k Delta t$. @ruayavillar2026fda
 
 As derived earlier,
@@ -75,6 +79,7 @@ $
   -A u_(N-2)^(k+1) + (1 + 2A) u_(N-1)^(k+1) = A u_(N-2)^(k) + (1 - 2A) u_(N-1)^(k) + 2 A beta \
 $
 Thus, we can construct a matrix equation (similar to FDA):
+#block(fill: rgb("f9f9f9"), inset: 12pt, radius: 4pt, width: 100%, stroke: 0.5pt + luma(150))[
 $
   underbrace(mat(
     1+2A, -A, 0, dots, 0;
@@ -101,6 +106,7 @@ $
     2 A alpha; 0; dots.v; 0; 2 A beta
   ), bold(b))
 $
+]
 Using the initial condition: $u(0,x)=f(x)$,
 $
   u_i^(0) approx u(t_0, x_i) = u(0, x_i) = f(x_i).
@@ -109,23 +115,29 @@ Therefore, we get a starting vector for our matrix scheme:
 $
   bold(u)^(0) = mat(f(x_1); f(x_2); dots.down; f(x_(N-2)); f(x_(N-1)))
 $
-and we can now solve for $bold(C) bold(u)^(1) = D bold(u)^0 + bold(b)$ (and the rest of the iter
+and we can now solve for $bold(C) bold(u)^(1) = D bold(u)^0 + bold(b)$ (and the rest of the iterations).
 
 = Time-Independent PDEs
 Consider ellipic PDEs such as Helmholtz
+#block(fill: rgb("f9f9f9"), inset: 12pt, radius: 4pt, width: 100%, stroke: 0.5pt + luma(150))[
 $
   u_(x x) + u_(y y) + lambda u = f(x, y)
 $
+]
 with special cases: Poisson $(lambda = 0)$ and Laplace $(lambda = 0, f = 0)$.
 
 These can be solved similarly using finite difference methods, replacing derivatives by central differences on a grid, and solving unknowns at the interior points using sparse SLEs. @ruayavillar2026fda
 
 == Example: Laplace Equation
+#block(fill: rgb("f9f9f9"), inset: 12pt, radius: 4pt, width: 100%, stroke: 0.5pt + luma(150))[
 Consider the Laplace equation
 $
   u_(x x) + u_(y y) = 0, quad 0 <= x <= 1, quad 0 <= y <= 1
 $
-with boundary conditions $u(x,0)=0, u(x,1)=1, u(0,y)=0 "and" u(1,y)=0$ @ruayavillar2026fda. Spatial points are discretized with $x_i = i h$, $y_j = j h$, and $h = 1/3$. We aim to approximate $u_(i,j) approx u(x_i, y_j)$ using central differences.
+with boundary conditions $u(x,0)=0, u(x,1)=1, u(0,y)=0 "and" u(1,y)=0$ @ruayavillar2026fda. 
+]
+
+Spatial points are discretized with $x_i = i h$, $y_j = j h$, and $h = 1/3$. We aim to approximate $u_(i,j) approx u(x_i, y_j)$ using central differences.
 
 Note that
 $
@@ -168,6 +180,7 @@ $
   u_(1,2)+u_(2,1)-4u_(2,2) = -1 \
 $
 Therefore, we get a (sparse) SLE with 4 equations and 4 unknowns:
+#block(fill: rgb("f9f9f9"), inset: 12pt, radius: 4pt, width: 100%, stroke: 0.5pt + luma(150))[
 $
   cases(
   -4u_(1,1)+u_(1,2)+u_(2,1)+0u_(2,2) &= 0,
@@ -185,6 +198,7 @@ $
     0; 0; -1; -1
   )
 $
+]
 which can be solved using known methods.
 
 #bibliography("../../../resources/bibs/class_notes/le3/4_numerical_sols_to_pdes.bib", style: "apa", full: true) 
