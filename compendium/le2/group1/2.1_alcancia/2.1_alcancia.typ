@@ -292,4 +292,10 @@
 ]
 
 
+== AI Contribution
+
+_Used Claude (Anthropic Claude Opus 5.5) to assist with typesetting the Cauchy–Euler, eigenvalue BVP, and Sturm–Liouville remix solutions in Typst, checking derivations and integrals, and fixing compiler errors. I reviewed and edited the final content._ \
+
+_Prompts and outputs:_ #link("https://drive.google.com/file/d/1NayZujpaidAIAAan-bWKj7J1OVSaX6SD/view?usp=sharing")
+
 #bibliography("../../../../resources/bibs/compendium/le2/2.1_alcancia.bib", style: "apa")

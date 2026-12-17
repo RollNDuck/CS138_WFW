@@ -34,7 +34,7 @@ $ ||A|| = max_(x eq.not 0) frac(||A x||, ||x||) $
 === Properties of Norms
 #set enum(numbering: "1.a)")
 + $||A|| > 0$ if $A != 0$
-+ $||alpha A|| = |a| dot ||A|| forall alpha in RR$
++ $||alpha A|| = |alpha| dot ||A|| forall alpha in RR$
 + $||A+B|| <= ||A||+||B||$
 + $||A B|| <= ||A|| dot ||B||$
 + $||A x|| <= ||A|| dot ||x|| forall x in RR^n$
@@ -84,4 +84,4 @@ During the preparation of this work, the author(s) utilized Google Gemini solely
 
 Conversation Link: https://share.gemini.google/wnNm5T5XTrzU
 
-#bibliography("../../resources/bibs/class_notes/le1/1.0_system_of_linear_algebra_equations.bib", style: "apa")
+#bibliography("../../../resources/bibs/class_notes/le1/LE1_WFW.bib", style: "apa")

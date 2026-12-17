@@ -358,6 +358,11 @@
   ]
 ]
 
+==== AI Contribution
+
+_During the preparation of Sections 1.0 and 1.1 (Gaussian Elimination, Pivoting, and Triangular Solvers), Google Gemini was used solely to aid in typesetting, formatting mathematical expressions in Typst, syntax verification, and proofreading. \
+Conversation:_ #link("https://share.gemini.google/wnNm5T5XTrzU")
+
 === [W1] NLA: LU Decomposition
 
 ==== Introduction & Motivation
@@ -1840,7 +1845,10 @@ Conversation:_ #link("https://claude.ai/share/a2c73a0e-7515-493e-b290-2af4721afa
   [$kappa(A)$ / $"cond"(A)$], [Condition Number], [$kappa(A) = ||A|| dot ||A^(-1)||$ (measures numerical sensitivity)],
   [$||A||$], [Induced Matrix Norm], [$||A|| = max_(x != 0) (||A x|| / ||x||)$ (e.g., $1$-norm or $oo$-norm)],
   [$rho(T)$], [Spectral Radius], [$rho(T) = max_i |lambda_i(T)|$ (governs convergence if $rho(T) < 1$)],
-  [$chevron.l x, y chevron.r$], [Dot Product], [Get the dot product between vectors $x$ and $y$]
+  [$chevron.l x, y chevron.r$], [Dot Product], [Get the dot product between vectors $x$ and $y$],
+  [$gamma$ / $m_(i k)$], [Elimination Multiplier], [Row factor $a_(i k) / a_(k k)$ used to zero subdiagonal entries],
+  [$s_i$], [Row Scale Factor], [$s_i = max_j |a_(i j)|$ used in Scaled Partial Pivoting],
+  [$ell$], [Row-Order Vector], [Index vector $[ell_1, dots, ell_n]$ tracking virtual row swaps]
 )
 
 #v(1em)
@@ -1850,6 +1858,9 @@ Conversation:_ #link("https://claude.ai/share/a2c73a0e-7515-493e-b290-2af4721afa
   === 2. Linear Systems/Sensitivity Analysis
   #line(length: 100%, stroke: 0.5pt + luma(200))
   - *System Form:* $A x = b$
+  - *Existence & Uniqueness:*
+    - Nonsingular $A$: unique solution ($x = A^(-1) b$).
+    - Singular $A$: $b in "span"(A) => oo$ solutions; $b cancel(in) "span"(A) =>$ no solution.
   - *Column Sum Norm ($1$-norm):*
     $ ||A||_1 = max_(1 <= j <= n) sum_(i=1)^n |a_(i j)| $
   - *Row Sum Norm ($oo$-norm):*
@@ -1863,6 +1874,23 @@ Conversation:_ #link("https://claude.ai/share/a2c73a0e-7515-493e-b290-2af4721afa
     $ (||x - hat(x)||) / (||x||) <= kappa(A) (||r||) / (||A|| ||hat(x)||) $
   - *Trustworthy Decimals ($d$):*
     $ d = |log_10 (epsilon_m)| - log_10 (kappa(A)) $
+
+  ==== 2.1 Gaussian Elimination & Pivoting
+  - *Elementary Row Operations:* $R_i <-> R_j$, $R_i <- c R_i$ ($c != 0$), $R_i <- R_i + c R_j$.
+  - *Naive Forward Elimination* ($k = 1, dots, n-1$; $i = k+1, dots, n$):
+    $ gamma = a_(i k) / a_(k k), quad a_(i j) <- a_(i j) - gamma a_(k j), quad b_i <- b_i - gamma b_k $
+  - *Partial Pivoting:* pick $i_p$ maximizing $|a_(i_p, k)| = max_(k <= i <= n) |a_(i, k)|$; swap $R_k <-> R_(i_p)$ (bounds $|gamma| <= 1$, no variable reordering).
+  - *Full Pivoting:* pick $(r, c)$ maximizing $|a_(r, c)| = max_(k <= i, j <= n) |a_(i, j)|$; swap $R_k <-> R_r$ and $C_k <-> C_c$ (most stable; requires permuting $x$).
+  - *Scaled Partial Pivoting:* compute $s_i = max_(1 <= j <= n) |a_(i j)|$, init $ell = [1, dots, n]$. At column $k$, pick $j$ maximizing $|a_(ell_i, k)| / s_(ell_i)$ ($k <= i <= n$), swap $ell_j <-> ell_k$, then eliminate via:
+    $ m_(i k) = a_(ell_i, k) / a_(ell_k, k), quad R_(ell_i) <- R_(ell_i) - m_(i k) R_(ell_k) $
+
+  ==== 2.2 Triangular Solvers
+  - *Forward Substitution ($L y = b$, top-to-bottom):*
+    $ y_1 = b_1 / l_(1 1), quad y_i = 1 / l_(i i) (b_i - sum_(j=1)^(i-1) l_(i j) y_j) $
+  - *Backward Substitution ($U x = y$, bottom-to-top):*
+    $ x_n = y_n / u_(n n), quad x_i = 1 / u_(i i) (y_i - sum_(j=i+1)^n u_(i j) x_j) $
+  - *With Row-Order Vector $ell$ (Scaled Partial Pivoting):*
+    $ x_n = b_(ell_n) / a_(ell_n, n), quad x_k = 1 / a_(ell_k, k) (b_(ell_k) - sum_(j=k+1)^n a_(ell_k, j) x_j) $
 
   === 3. Direct Matrix Decompositions
 
@@ -2028,7 +2056,7 @@ Conversation:_ #link("https://claude.ai/share/a2c73a0e-7515-493e-b290-2af4721afa
       [*1.0. [W0] Introduction of Linear Systems*], [#align(left)[]],
       
       
-      [#h(2em) [W0] NLA: Introduction of Linear Systems], [#align(left)[]],
+      [#h(2em) [W0] NLA: Introduction of Linear Systems], [#align(left)[*Alcancia*]],
       
       [*1.1. [W1-2] Direct Methods for solving SLEs* \ #text(fill: luma(100), style: "italic")[1.1a. System of Linear Algebraic Equations 1: Introduction, Direct Methods]], [#align(left)[]],
       
