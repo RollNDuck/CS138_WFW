@@ -37,13 +37,13 @@ which is identical to the half-interval formula above. Thus, the half-interval s
 
 == Examples
 
-*Example 1 (Step function):* Consider the odd extension of $f(t) = 1$ on $[0, L]$ @villar2021fourierlab:
+*Example 1 (Step function):* Consider the odd extension of $f(t) = 1$ on $[0, L]$ @villar2021fourierlab :
 $ f(t) = cases(1 & quad t in [0, L], -1 & quad t in [-L, 0]) $
 Since $f$ is odd on $[-L, L]$ with period $2L$, only $B_n$ is nonzero:
 $ B_n = 2/L integral_0^L sin((n pi t)/L) dif t = 2/(n pi) (1 - cos n pi) = cases(4/(n pi) & quad n "odd", 0 & quad n "even") $
 $ f(t) = 4/pi sum_(n = 1, 3, 5, dots) 1/n sin((n pi t)/L) $
 
-*Example 2:* Extend $f(x) = cos x$ oddly from $[0, pi]$ to $[-pi, pi]$ ($L = pi$) @villar2021fourierlab:
+*Example 2:* Extend $f(x) = cos x$ oddly from $[0, pi]$ to $[-pi, pi]$ ($L = pi$) @villar2021fourierlab :
 $ B_n = 2/pi integral_0^pi cos(x) sin(n x) dif x, quad B_1 = 0, quad B_n = (2n)/pi ((1 + (-1)^n)/(n^2 - 1)) " for " n > 1 $
 $ cos(x) tilde 8/pi sum_(n=1)^infinity (n sin(2n x))/(4n^2 - 1) $
 
@@ -78,7 +78,7 @@ $ f(x) = L/pi sum_(n=1)^infinity 1/n (1 + (-1)^(n+1) - cos((n pi)/2) - 2/(n pi) 
 
 == Even Extensions
 
-The even extension of $f$ from $[0, L]$ to $[-L, L]$ is @villar2021fourierdisc:
+The even extension of $f$ from $[0, L]$ to $[-L, L]$ is @villar2021fourierdisc :
 $ g(x) = cases(f(x) & quad x in [0, L], f(-x) & quad x in [-L, 0]) $
 
 For example:

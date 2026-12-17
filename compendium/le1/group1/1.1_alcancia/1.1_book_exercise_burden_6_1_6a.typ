@@ -1,4 +1,4 @@
-#import "../../../template.typ": project
+#import "../../../../template.typ": project
 
 #show: project.with(
   title: "Exercise 6.1 #6a: Row Interchanges in Gaussian Elimination",
@@ -82,4 +82,4 @@ During the preparation of this work, the author(s) utilized Google Gemini solely
 
 Conversation Link: https://share.gemini.google/Es3lGDSaIlPk
 
-#bibliography("../../resources/bibs/compendium/le1/1.1_book_exercise_burden_6_1_6a.bib", style: "apa")
+#bibliography("../../../../resources/bibs/compendium/le1/1.1_book_exercise_burden_6_1_6a.bib", style: "apa")

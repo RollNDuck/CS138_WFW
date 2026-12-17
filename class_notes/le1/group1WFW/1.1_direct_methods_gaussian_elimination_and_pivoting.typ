@@ -1,4 +1,4 @@
-#import "../../template.typ": project
+#import "../../../template.typ": project
 
 #show: project.with(
   title: "1.1 Direct Methods: Gaussian Elimination and Pivoting",
@@ -246,5 +246,5 @@ During the preparation of this work, the author(s) utilized Google Gemini solely
 
 Conversation Link: https://share.gemini.google/wnNm5T5XTrzU
 
-#bibliography("../../resources/bibs/class_notes/le1/1.1_direct_methods_gaussian_elimination_and_pivoting.bib", style: "apa")
+#bibliography("../../../resources/bibs/class_notes/le1/LE1_WFW.bib", style: "apa")
 
